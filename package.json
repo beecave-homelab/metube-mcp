@@ -1,0 +1,25 @@
+{
+  "name": "metube-mcp",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=22.9"
+  },
+  "scripts": {
+    "start": "node --env-file-if-exists=\"$HOME/.config/metube-mcp/.env\" dist/server.js",
+    "test": "npm run build && node --test dist/*.test.js",
+    "check": "npm run build && node --env-file-if-exists=\"$HOME/.config/metube-mcp/.env\" dist/check.js",
+    "build": "tsc",
+    "prepare": "npm run build"
+  },
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "^1.32.3",
+    "jose": "^6.3.1",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "@types/node": "^22.20.8",
+    "typescript": "^7.1.2"
+  }
+}
